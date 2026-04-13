@@ -1,4 +1,3 @@
-// $blue: #4262ff;
 * {
     margin: 0;
     padding: 0;
@@ -7,10 +6,15 @@
 html {
     font-size: 62.5%;
 }
+body {
+    &.fixed {
+        overflow-y: hidden;
+    }
+}
 a {
     text-decoration: none;
     width: fit-content;
-    transition: color .2s ease-in-out;
+    transition: color 0.2s ease-in-out;
 }
 ol {
     list-style: none;
@@ -19,6 +23,7 @@ button {
     border: none;
     cursor: pointer;
     transition: transform 0.2s ease-in-out;
+    background-color: transparent;
     &:hover {
         transform: scale(1.02);
     }
@@ -55,7 +60,7 @@ button {
     justify-content: center;
 }
 .container {
-    width: min(144rem, 90%);
+    width: min(1440px, 90%);
 }
 #root {
     background-color: white;
@@ -69,18 +74,20 @@ header {
     .container {
         display: flex;
         justify-content: space-between;
-        padding-inline: 3rem;
         height: 9rem;
         align-items: center;
         .left,
         .right {
             display: flex;
             align-items: center;
+            gap: 2rem;
             .headerDropMenu {
                 position: relative;
-                display: flex;
-                align-items: center;
-                gap: 0.5rem;
+                .top {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
                 .content {
                     position: absolute;
                     top: 120%;
@@ -95,11 +102,13 @@ header {
             }
         }
         .left {
-            gap: 2rem;
             .logoHolder {
                 margin-bottom: 0.6rem;
             }
             nav {
+                @media (width<750px) {
+                    display: none;
+                }
                 ol {
                     display: flex;
                     gap: 1.5rem;
@@ -140,9 +149,16 @@ header {
             }
         }
         .right {
-            gap: 2rem;
+            @media (width<=1150px) {
+                display: none;
+            }
             .globe {
                 font-size: 2.5rem;
+            }
+            ol {
+                display: flex;
+                gap: 2rem;
+                align-items: center;
             }
             li {
                 position: relative;
@@ -154,7 +170,6 @@ header {
                         }
                     }
                 }
-
                 span,
                 a {
                     display: flex;
@@ -165,6 +180,76 @@ header {
                 }
             }
         }
+        .burgerMenuButton {
+            display: none;
+            font-size: 4rem;
+            @media (width<=1150px) {
+                display: block;
+            }
+        }
+    }
+    .burgerMenu {
+        position: fixed;
+        background-color: rgb(212, 212, 212);
+        width: min(300px, 100%);
+        height: 100vh;
+        top: 0;
+        padding: 4rem;
+        box-sizing: border-box;
+        transition: right 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        z-index: 10;
+        .left {
+            nav {
+                @media (width>=750px) {
+                    display: none;
+                }
+            }
+        }
+        .close {
+            position: absolute;
+            right: 4rem;
+            .icon {
+                font-size: 4rem;
+            }
+        }
+        ol {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        span,
+        a {
+            font-size: 1.8rem;
+            color: #050038;
+        }
+        .blueButton {
+            margin-top: 2rem;
+            span {
+                color: white;
+            }
+        }
+        .arrow {
+            font-size: 2rem;
+            transition: transform 0.2s ease-in-out;
+        }
+        .content {
+            display: flex;
+            flex-direction: column;
+        }
+        .headerDropMenu {
+            cursor: pointer;
+            .top {
+                display: flex;
+                align-items: center;
+            }
+            .globe {
+                font-size: 2.5rem;
+                margin-right: 0.5rem;
+            }
+        }
     }
 }
 .introduction {
@@ -173,21 +258,25 @@ header {
         padding-block: 6rem;
         .center {
             display: flex;
-            gap: 4rem;
-            padding-inline: 4rem;
+            justify-content: center;
+            align-items: center;
+            width:min(1200px,100%);
+            gap:4rem;
+            @media(width<=1200px){
+            }
             .left {
-                max-width: 44rem;
+                width:min(44rem,100%);
                 display: flex;
                 flex-direction: column;
                 gap: 3rem;
                 h2 {
-                    font-size: 4.8rem;
+                    font-size: clamp(3rem,calc(1rem + 4vw),4.8rem);
                     font-weight: bold;
                     color: #050038;
                     text-wrap: balance;
                 }
                 p {
-                    font-size: 1.8rem;
+                    font-size: clamp(1.5rem,calc(0.5rem + 3vw),1.8rem);
                     color: rgba(#050038, 0.72);
                     text-wrap: balance;
                 }
@@ -207,7 +296,7 @@ header {
                         border-radius: 3.2rem;
                         border: 2px solid #9b99af;
                         padding: 1rem 2.5rem;
-                        font-size: 1.8rem;
+                        font-size: clamp(1.5rem,calc(0.5rem + 3vw),1.8rem);
                         box-sizing: border-box;
                         width: 100%;
                         &:focus {
@@ -231,6 +320,8 @@ header {
                     display: flex;
                     width: fit-content;
                     gap: 1rem;
+                    flex-wrap: wrap;
+                    justify-content: center;
                     .totalReview {
                         .stars {
                             display: flex;
@@ -246,43 +337,57 @@ header {
                     }
                     .right {
                         display: flex;
-                        padding-inline: 1.4rem;
                         gap: 1.4rem;
+                        justify-content: space-between;
+                        align-items: center;
+                        img{
+                            height: 3.4rem;
+                        }
                     }
                 }
             }
             > img {
-                width: 64rem;
+                width: clamp(50rem,calc(25rem + 20vw),64rem);
+                @media(width<=1100px){
+                    display: none;
+                }
             }
         }
     }
 }
 .trustedBy {
     .container {
-        padding-block: 6rem;
+        padding-block: clamp(2rem, calc(0.5rem + 5vw), 6rem);
         @include flex-col-center();
-        gap: 4.8rem;
         span {
             color: rgba(#050038, 0.6);
             font-size: 1.8rem;
+            margin-bottom: 4.8rem;
         }
         .images {
             display: flex;
-            justify-content: space-between;
-            width: min(112rem, 90%);
+            justify-content: center;
+            column-gap: 9rem;
+            row-gap: 1rem;
+            flex-wrap: wrap;
+            width: min(1120px, 90%);
+            img {
+                height: 6.4rem;
+            }
         }
     }
 }
 .reasonsToCollaborate {
     .container {
         @include flex-col-center();
-        gap: 4rem;
+        gap: clamp(2rem, calc(0.5rem + 4vw), 4rem);
         padding-top: 6rem;
+        padding-bottom: 4rem;
         margin-top: 4rem;
         position: relative;
         h2 {
             color: #050038;
-            font-size: 4.8rem;
+            font-size: clamp(3rem, calc(1.5rem + 4vw), 4.8rem);
             font-weight: bold;
             text-align: center;
             text-wrap: pretty;
@@ -303,13 +408,16 @@ header {
         }
         .reasons {
             display: flex;
-            gap: 2rem;
-            width: min(90%, 114rem);
+            column-gap: 2rem;
+            width: min(90%, 1140px);
+            flex-wrap: wrap;
+            justify-content: center;
             .reason {
                 padding-inline: 2.2rem;
-                padding-top: 2rem;
-                padding-bottom: 4rem;
+                padding-block: 2rem;
                 flex: 1 1 0;
+                min-width: 18rem;
+                max-width: 30rem;
                 h3 {
                     margin-bottom: 3rem;
                     font-size: 2.4rem;
@@ -318,7 +426,7 @@ header {
                 }
                 p {
                     color: rgba(#050038, 0.6);
-                    font-size: 1.8rem;
+                    font-size: clamp(1.6rem, calc(0.5rem + 1.5vw), 1.8rem);
                     text-wrap: balance;
                     line-height: 1.3;
                     span {
@@ -337,19 +445,23 @@ header {
 .features {
     .container {
         @include flex-col-center();
+        padding-block: 6rem;
         .feature {
-            padding-block: 6rem;
-            width: min(114rem, 95%);
+            width: min(1140px, 95%);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap:3rem;
+            @media(width<=1050px){
+                flex-direction: column;
+            }
             img {
-                width: 55rem;
+                width: min(55rem,100%);
             }
             .text {
-                width: min(55rem, 40%);
+                width: min(550px, 100%);
                 h3 {
-                    font-size: 4.8rem;
+                    font-size: clamp(3rem,calc(2rem + 4vw),4.8rem);
                     color: #050038;
                     font-weight: bold;
                     line-height: 1;
@@ -357,7 +469,7 @@ header {
                 }
                 p {
                     color: rgba(#050038, 0.6);
-                    font-size: 1.8rem;
+                    font-size: clamp(1.5rem,calc(0.5rem + 3vw),1.8rem);
                     margin-top: 4rem;
                     margin-bottom: 6rem;
                 }
@@ -396,36 +508,49 @@ header {
         @include flex-center();
         padding-block: 5rem;
         .center {
-            background-image: url("./assets//images/section.png");
+            background-image: url("./assets/images/section.png");
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
             box-sizing: border-box;
-            width: min(90%, 100rem);
-            height: 50rem;
+            width: min(100%, 1000px);
+            aspect-ratio: 2;
             border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
             padding-right: 4rem;
-            .text {
+            .textIns {
                 @include flex-col-center();
-                h3 {
-                    color: #050038;
-                    font-size: 2.2rem;
-                    font-weight: bold;
-                    text-align: center;
-                    line-height: 1.5;
-                }
-                p {
-                    color: #050038;
-                    font-size: 1.8rem;
-                }
-                button {
-                    margin-top: 2rem;
-                    padding-block: 1.2rem;
-                    padding-inline: 2.3rem;
-                }
+            }
+            @media (width<=700px) {
+                display: none;
+            }
+        }
+        .textOut {
+            @include flex-col-center();
+            @media (width>700px) {
+                display: none;
+            }
+        }
+        .textOut,
+        .textIns {
+            h3 {
+                color: #050038;
+                font-size: 2.2rem;
+                font-weight: bold;
+                text-align: center;
+                line-height: 1.5;
+            }
+            p {
+                color: #050038;
+                font-size: 1.8rem;
+                text-align: center;
+            }
+            button {
+                margin-top: 2rem;
+                padding-block: 1.2rem;
+                padding-inline: 2.3rem;
             }
         }
     }
@@ -434,17 +559,18 @@ header {
     .container {
         @include flex-col-center();
         .wayContainer {
-            width: min(112rem, 90%);
+            width: min(1120px, 90%);
             padding-block: 6rem;
             h3 {
                 color: #050038;
-                font-size: 4.8rem;
+                font-size: clamp(3rem,calc(1rem + 4vw),4.8rem);
                 font-weight: bold;
             }
             .buttons {
                 display: flex;
                 gap: 1rem;
                 margin-block: 3rem;
+                flex-wrap: wrap;
                 button {
                     transform: none;
                     background-color: white;
@@ -454,26 +580,32 @@ header {
                     color: #050038;
                     font-size: 1.4rem;
                     border-radius: 3.2rem;
-                    &.active{
-                        background-color: #F1F3FD;
+                    &.active {
+                        background-color: #f1f3fd;
                     }
                 }
             }
             .block {
+                @media(width<=1200px){
+                    flex-direction: column;
+                    align-items: center;
+                    padding-inline: none;
+                    left{
+                        width: 80%;
+                    }
+                }
                 display: flex;
                 justify-content: space-between;
-                padding-inline: 2rem;
+                gap:4rem;
                 .left {
                     padding-top: 4rem;
-                    max-width: 25%;
                     h4 {
                         color: #050038;
                         font-size: 1.8rem;
                     }
                     p {
                         color: rgba(#050038, 0.7);
-                        font-size: 1.8rem;
-                        text-wrap: balance;
+                        font-size: clamp(1.5rem,calc(0.5rem + 3vw),1.8rem);
                         line-height: 1.3;
                         margin-block: 4rem;
                     }
@@ -490,7 +622,7 @@ header {
                                 min-width: 2rem;
                             }
                             span {
-                                font-size: 1.8rem;
+                                font-size: clamp(1.5rem,calc(0.5rem + 3vw),1.8rem);
                                 color: rgba(#050038, 0.6);
                                 max-width: 90%;
                             }
@@ -535,7 +667,7 @@ header {
                         gap: 1.4rem;
                         margin-top: 6rem;
                         > span {
-                            font-size: 1.8rem;
+                            font-size: clamp(1.5rem,calc(0.7rem + 3vw),1.8rem);
                             color: rgba(#050038, 0.6);
                         }
                         > div {
@@ -544,11 +676,6 @@ header {
                             gap: 4rem;
                             > * {
                                 width: 2.6rem;
-                                // aspect-ratio: 1;
-                            }
-                            img {
-                                // aspect-ratio: 1;
-                                // display: block;
                             }
                             .img {
                                 @include flex-center();
@@ -563,8 +690,11 @@ header {
                         }
                     }
                 }
-                img {
-                    width: 70rem;
+                >img {
+                    width: min(100%,70rem);
+                    @media(width<=500px){
+                        display: none;
+                    }
                 }
             }
         }
@@ -572,14 +702,13 @@ header {
 }
 .reasonsToTrustUs {
     background-color: #ffd02f;
-    margin-block: 6rem;
     .container {
         @include flex-col-center();
-        padding-block: 12rem;
+        padding-block: clamp(6rem, calc(4rem + 7vw), 12rem);
         h2 {
-            font-size: 4.8rem;
+            font-size: clamp(3rem, calc(2rem + 4vw), 4.8rem);
             color: #050038;
-            width: min(50rem, 90%);
+            width: min(500px, 90%);
             text-align: center;
         }
         a {
@@ -588,25 +717,29 @@ header {
             font-size: 1.8rem;
             color: #050038;
             border-bottom: 1px solid #050038;
+            text-align: center;
         }
         .gridLayout {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            // grid-template-rows: 1fr 1fr;
             column-gap: 2rem;
-            row-gap: 6.4rem;
+            row-gap: clamp(2rem, calc(1rem + 4vw), 6.4rem);
+            @media (width<=700px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
             .gridEl {
                 @include flex-col-center();
-                gap: 2rem;
+                gap: clamp(1rem, calc(0.5rem + 1.5vw), 2rem);
                 span {
                     font-family: "Montserrat", sans-serif;
-                    font-size: 4.8rem;
+                    font-size: clamp(3rem, calc(1rem + 6vw), 4.8rem);
                     font-weight: 800;
                     color: #050038;
                 }
                 p {
-                    font-size: 1.8rem;
+                    font-size: clamp(1.5rem, calc(0.5rem + 2vw), 1.8rem);
                     color: #050038;
+                    text-align: center;
                 }
             }
         }
@@ -614,22 +747,24 @@ header {
 }
 .customerStories {
     .container {
-        width: min(112rem, 90%);
+        margin-top: 6rem;
+        width: min(1120px, 90%);
         @include flex-col-center();
         gap: 2rem;
         h2 {
-            font-size: 4.8rem;
+            font-size: clamp(3rem, calc(1.5rem + 4.5vw), 4.8rem);
             color: #050038;
             font-weight: bold;
+            text-align: center;
         }
         > button {
             background-color: transparent;
             border: 1px solid #4262ff;
-            padding-inline: 3rem;
+            padding-inline: clamp(2rem,calc(0.5rem + 6vw),3rem);
             padding-block: 1.3rem;
             span {
                 color: #4262ff;
-                font-size: 1.8rem;
+                font-size: clamp(1.5rem, calc(0.5rem + 3vw), 1.8rem);
                 font-weight: 400;
             }
             .arrow {
@@ -640,38 +775,57 @@ header {
         .stories {
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             .storie {
                 flex: 1 1 0;
-                padding: 3.6rem;
-                display: flex;
-                flex-direction: column;
-                height: 46rem;
-                box-sizing: border-box;
-                justify-content: space-between;
-                .top {
-                    img {
-                        width: 29rem;
-                        margin-bottom: 3rem;
-                    }
-                    p {
-                        font-size: 1.8rem;
-                        color: rgba(#050038, 0.5);
-                        line-height: 1.3;
-                    }
-                }
-                .personInfo {
+                @include flex-center();
+                max-width: min(100%, 40rem);
+                min-width: min(100%, 32rem);
+                padding-top: 5rem;
+                .div {
                     display: flex;
-                    gap: 1.5rem;
-                    img {
-                        height: 4.8rem;
+                    flex-direction: column;
+                    height: 40rem;
+                    box-sizing: border-box;
+                    justify-content: space-between;
+                    > * {
+                        max-width: 90%;
                     }
-                    .about {
+                    @media (width<=710px) {
+                        height: fit-content;
+                        gap: 5rem;
+                    }
+                    .top {
+                        img {
+                            width: min(29rem, 90%);
+                            margin-bottom: 3rem;
+                        }
+                        p {
+                            font-size: clamp(
+                                1.5rem,
+                                calc(0.5rem + 3vw),
+                                1.8rem
+                            );
+                            color: rgba(#050038, 0.5);
+                            line-height: 1.3;
+                            text-wrap: balance;
+                        }
+                    }
+                    .personInfo {
                         display: flex;
-                        flex-direction: column;
-                        gap: 1rem;
-                        span {
-                            color: rgba(#050038, 0.6);
-                            font-size: 1.4rem;
+                        gap: 1.5rem;
+                        align-self: flex-start;
+                        img {
+                            height: 4.8rem;
+                        }
+                        .about {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 1rem;
+                            span {
+                                color: rgba(#050038, 0.6);
+                                font-size: 1.4rem;
+                            }
                         }
                     }
                 }
@@ -679,146 +833,167 @@ header {
         }
     }
 }
-.joinUs{
-    .container{
+.joinUs {
+    .container {
         @include flex-center();
-        padding-block:10rem;
-        .center{
+        padding-block: clamp(5rem, calc(3rem + 7vw), 10rem);
+        .center {
             @include flex-col-center();
-            gap:1.5rem;
+            gap: 1.5rem;
             background-color: #050038;
-            width: min(112rem,90%);
+            width: min(1120px, 90%);
             border-radius: 16px;
-            padding-block:12rem;
-            h2{
-                color:white;
-                font-size: 4.8rem;
+            padding-block: clamp(4rem, calc(3rem + 6vw), 12rem);
+            padding-inline: 2rem;
+            h2 {
+                color: white;
+                font-size: clamp(2rem, calc(1rem + 5vw), 4.8rem);
                 font-weight: bold;
+                text-align: center;
             }
-            >span,a{
-                color:rgba(white,0.6);
-                font-size: 1.8rem;
+            > span,
+            a {
+                color: rgba(white, 0.6);
+                font-size: clamp(1.5rem, calc(0.5rem + 2.5vw), 1.8rem);
                 font-weight: 300;
+                text-align: center;
             }
-            a{
-                border-bottom:1px solid rgba(white,0.6);
+            a {
+                border-bottom: 1px solid rgba(white, 0.6);
             }
-            button{
-                margin-top:3rem;
-                padding-block:1.3rem;
-                span{
+            button {
+                margin-top: 3rem;
+                padding-block: 1.3rem;
+                span {
                     font-size: 1.8rem;
                 }
             }
         }
     }
 }
-footer{
+footer {
     background-color: #050038;
-    .container{
+    .container {
         @include flex-col-center();
         padding-inline: 2rem;
-        padding-block:4rem;
-        gap:10rem;
-        >*{
+        padding-block: 4rem;
+        gap: 10rem;
+        > * {
             width: 100%;
         }
-        .top{
+        .top {
             display: flex;
-            justify-content: space-between;
-            .column{
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(2rem, calc(4vw), 11rem);
+            .column {
                 @include flex-col-center();
                 align-items: flex-start;
-                gap:0.7rem;
-                >span{
+                gap: 0.7rem;
+                min-width: 200px;
+                > span {
                     font-size: 1.8rem;
                     font-weight: 500;
-                    color:white;
+                    color: white;
                     margin-bottom: 2.4rem;
+                    margin-top: 2rem;
                 }
-                a{
-                    color:white;
+                a {
+                    color: white;
                     font-size: 1.6rem;
-                    &:hover{
-                        color:rgb(190, 190, 190);
+                    &:hover {
+                        color: rgb(190, 190, 190);
                     }
-                    &.lastLink{
+                    &.lastLink {
                         margin-top: 1rem;
                         display: flex;
                         align-items: center;
-                        gap:1rem;
-                        &:hover{
-                            span{
-                                color:rgb(197, 197, 197);
+                        gap: 1rem;
+                        &:hover {
+                            span {
+                                color: rgb(197, 197, 197);
                                 border-bottom: 1px solid rgb(197, 197, 197);
                             }
                         }
-                        span{
+                        span {
                             font-size: 1.6rem;
-                            color:white;
+                            color: white;
                             border-bottom: 1px solid white;
                             padding-bottom: 0.4rem;
-                            transition: all .2s ease-in-out;
+                            transition: all 0.2s ease-in-out;
                         }
-                        .arrow{
+                        .arrow {
                             font-size: 1.8rem;
                         }
                     }
                 }
             }
         }
-        .bottom{
+        .bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             padding-top: 4rem;
-            border-top: 1px solid rgba(white,0.4);
-            .left{
+            @media (width<=1166px) {
+                justify-content: center;
+                gap: 1rem;
+            }
+            border-top: 1px solid rgba(white, 0.4);
+            .left {
                 display: flex;
-                gap:2rem;
-                a,.icon{
-                    font-size: 2rem;
-                    color:white;
-                    transition:color .2s ease-in-out;
+                gap: 2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                @media (width<=800px) {
+                    margin-bottom: 1rem;
                 }
-                a{
+                a,
+                .icon {
+                    font-size: 2rem;
+                    color: white;
+                    transition: color 0.2s ease-in-out;
+                }
+                a {
                     font-size: 1.6rem;
                     font-weight: 300;
-                    &:hover{
-                        color:rgba(white,0.6);
-                        .icon{
-                            color:rgba(white,0.6);
+                    &:hover {
+                        color: rgba(white, 0.6);
+                        .icon {
+                            color: rgba(white, 0.6);
                         }
                     }
                 }
-
             }
-            .right{
+            .right {
                 display: flex;
-                gap:1.2rem;
-                a{
-                    box-sizing: border-box;
-                    height: 4.5rem;
-                    transition:transform .2s ease-in-out;
-                    &:hover{
-                        transform: scale(1.05);
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                .downloadLink {
+                    a {
+                        box-sizing: border-box;
+                        height: 4.5rem;
+                        transition: transform 0.2s ease-in-out;
+                        &:hover {
+                            transform: scale(1.05);
+                        }
                     }
-                }
-                .downloadLink{
-                    border:1px solid white;
+                    border: 1px solid white;
                     border-radius: 8px;
-                    padding:1rem;
+                    padding: 1rem;
                     display: flex;
-                    color:white;
+                    color: white;
                     align-items: center;
-                    gap:0.5rem;
-                    .logo{
-                        font-size:2.5rem;
+                    gap: 0.5rem;
+                    .logo {
+                        font-size: 2.5rem;
                     }
-                    .topT{
+                    .topT {
                         font-size: 1rem;
                     }
-                    .bottomT{
+                    .bottomT {
                         font-size: 1.6rem;
                     }
                 }

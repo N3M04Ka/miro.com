@@ -44,21 +44,23 @@ export default function CustomerStories() {
                 <div className="stories">
                     {arr.map((el, id) => (
                         <div className="storie" key={id}>
-                            <div className="top">
-                                <img
-                                    src={el.companyLogo}
-                                    alt="Company logo from someone, who left a comment"
-                                />
-                                <p>{el.text}</p>
-                            </div>
-                            <div className="personInfo">
-                                <img
-                                    src={el.authorImg}
-                                    alt="Comment author's image"
-                                />
-                                <div className="about">
-                                    <span>{el.authorName}</span>
-                                    <span>{el.jobPosition}</span>
+                            <div className="div">
+                                <div className="top">
+                                    <img
+                                        src={el.companyLogo}
+                                        alt="Company logo from someone, who left a comment"
+                                    />
+                                    <p>{el.text}</p>
+                                </div>
+                                <div className="personInfo">
+                                    <img
+                                        src={el.authorImg}
+                                        alt="Comment author's image"
+                                    />
+                                    <div className="about">
+                                        <span>{el.authorName}</span>
+                                        <span>{el.jobPosition}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
